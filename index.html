@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hibatűrés és magas rendelkezésre állás Kvíz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#1e293b;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.45);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+}
+
+.question{
+    background:#334155;
+    padding:18px;
+    margin-bottom:24px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.question h3{
+    margin-top:0;
+}
+
+button{
+    background:#38bdf8;
+    border:none;
+    padding:14px 24px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.result{
+    margin-top:25px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.correct{
+    color:#22c55e;
+}
+
+.wrong{
+    color:#ef4444;
+}
+
+.feedback{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+code{
+    background:#0f172a;
+    color:#facc15;
+    padding:2px 6px;
+    border-radius:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hibatűrés és magas rendelkezésre állás Kvíz</h1>
+
+<form id="quizForm">
+
+<div class="question">
+<h3>1. Mi a High Availability (HA) elsődleges célja?</h3>
+
+<label><input type="radio" name="q1" value="a">
+A szolgáltatás folyamatos működésének biztosítása</label><br>
+
+<label><input type="radio" name="q1" value="b">
+A VLAN-ok automatikus létrehozása</label><br>
+
+<label><input type="radio" name="q1" value="c">
+A switch konfigurációk titkosítása</label>
+</div>
+
+<div class="question">
+<h3>2. Mit jelent a SPOF rövidítés?</h3>
+
+<label><input type="radio" name="q2" value="a">
+Single Point of Failure</label><br>
+
+<label><input type="radio" name="q2" value="b">
+Secure Path of Forwarding</label><br>
+
+<label><input type="radio" name="q2" value="c">
+Switch Port Operation Framework</label>
+</div>
+
+<div class="question">
+<h3>3. Miért veszélyes egy Layer2 loop?</h3>
+
+<label><input type="radio" name="q3" value="a">
+Broadcast stormot és MAC tábla instabilitást okozhat</label><br>
+
+<label><input type="radio" name="q3" value="b">
+Automatikusan törli a routing táblát</label><br>
+
+<label><input type="radio" name="q3" value="c">
+Megakadályozza az STP működését minden switchen</label>
+</div>
+
+<div class="question">
+<h3>4. Mi az STP fő feladata?</h3>
+
+<label><input type="radio" name="q4" value="a">
+A hálózati hurkok megelőzése</label><br>
+
+<label><input type="radio" name="q4" value="b">
+DHCP címkiosztás kezelése</label><br>
+
+<label><input type="radio" name="q4" value="c">
+VPN kapcsolatok titkosítása</label>
+</div>
+
+<div class="question">
+<h3>5. Mi az RSTP egyik legfontosabb előnye?</h3>
+
+<label><input type="radio" name="q5" value="a">
+Gyorsabb konvergencia és helyreállás</label><br>
+
+<label><input type="radio" name="q5" value="b">
+Kisebb IP-cím igény</label><br>
+
+<label><input type="radio" name="q5" value="c">
+Automatikus VLAN routing</label>
+</div>
+
+<div class="question">
+<h3>6. Melyik IEEE szabvány kapcsolódik az RSTP-hez?</h3>
+
+<label><input type="radio" name="q6" value="a">
+802.1w</label><br>
+
+<label><input type="radio" name="q6" value="b">
+802.11ax</label><br>
+
+<label><input type="radio" name="q6" value="c">
+802.3u</label>
+</div>
+
+<div class="question">
+<h3>7. Mire használható az EtherChannel?</h3>
+
+<label><input type="radio" name="q7" value="a">
+Több fizikai kapcsolat logikai egyesítésére</label><br>
+
+<label><input type="radio" name="q7" value="b">
+DNS zónák redundáns replikálására</label><br>
+
+<label><input type="radio" name="q7" value="c">
+ACL-ek automatikus létrehozására</label>
+</div>
+
+<div class="question">
+<h3>8. Mi az LACP?</h3>
+
+<label><input type="radio" name="q8" value="a">
+Szabványos link aggregációs protokoll</label><br>
+
+<label><input type="radio" name="q8" value="b">
+Cisco saját routing protokoll</label><br>
+
+<label><input type="radio" name="q8" value="c">
+Titkosított trunking technológia</label>
+</div>
+
+<div class="question">
+<h3>9. Melyik LACP mód kezdeményezi aktívan a kapcsolatot?</h3>
+
+<label><input type="radio" name="q9" value="a">
+active</label><br>
+
+<label><input type="radio" name="q9" value="b">
+passive</label><br>
+
+<label><input type="radio" name="q9" value="c">
+listen</label>
+</div>
+
+<div class="question">
+<h3>10. Mi történik, ha két LACP port passive módban működik?</h3>
+
+<label><input type="radio" name="q10" value="a">
+Nem épül fel az EtherChannel kapcsolat</label><br>
+
+<label><input type="radio" name="q10" value="b">
+Automatikusan trunk módba váltanak</label><br>
+
+<label><input type="radio" name="q10" value="c">
+RSTP root bridge lesz az egyik switch</label>
+</div>
+
+<div class="question">
+<h3>11. Mit jelent a failover?</h3>
+
+<label><input type="radio" name="q11" value="a">
+Automatikus átváltás tartalék rendszerre</label><br>
+
+<label><input type="radio" name="q11" value="b">
+Switch konfiguráció exportálása</label><br>
+
+<label><input type="radio" name="q11" value="c">
+Portok terhelésének manuális elosztása</label>
+</div>
+
+<div class="question">
+<h3>12. Mire használható a HSRP?</h3>
+
+<label><input type="radio" name="q12" value="a">
+Redundáns virtuális gateway biztosítására</label><br>
+
+<label><input type="radio" name="q12" value="b">
+VPN tunnel titkosítására</label><br>
+
+<label><input type="radio" name="q12" value="c">
+STP root bridge választására</label>
+</div>
+
+<div class="question">
+<h3>13. Mi a különbség az active-active és active-passive működés között?</h3>
+
+<label><input type="radio" name="q13" value="a">
+Active-active esetén több eszköz dolgozik egyszerre</label><br>
+
+<label><input type="radio" name="q13" value="b">
+Active-passive esetén minden eszköz aktív</label><br>
+
+<label><input type="radio" name="q13" value="c">
+Az active-active kizárólag vezeték nélküli hálózatban használható</label>
+</div>
+
+<div class="question">
+<h3>14. Mi a PortFast célja?</h3>
+
+<label><input type="radio" name="q14" value="a">
+Gyors forwarding állapot biztosítása végberendezésekhez</label><br>
+
+<label><input type="radio" name="q14" value="b">
+BPDU csomagok titkosítása</label><br>
+
+<label><input type="radio" name="q14" value="c">
+EtherChannel automatikus létrehozása</label>
+</div>
+
+<div class="question">
+<h3>15. Mire szolgál a BPDU Guard?</h3>
+
+<label><input type="radio" name="q15" value="a">
+Védi az access portokat jogosulatlan switch kapcsolódástól</label><br>
+
+<label><input type="radio" name="q15" value="b">
+Automatikusan újraszámolja a routing táblát</label><br>
+
+<label><input type="radio" name="q15" value="c">
+Növeli az uplink sávszélességet</label>
+</div>
+
+<div class="question">
+<h3>16. Melyik parancs használható az EtherChannel állapot ellenőrzésére?</h3>
+
+<label><input type="radio" name="q16" value="a">
+show etherchannel summary</label><br>
+
+<label><input type="radio" name="q16" value="b">
+show standby brief</label><br>
+
+<label><input type="radio" name="q16" value="c">
+show ip redundancy</label>
+</div>
+
+<div class="question">
+<h3>17. Miért előnyös a redundáns internetkapcsolat?</h3>
+
+<label><input type="radio" name="q17" value="a">
+Kiesés esetén biztosítható az internetelérés</label><br>
+
+<label><input type="radio" name="q17" value="b">
+Automatikusan csökkenti a pinget minden esetben</label><br>
+
+<label><input type="radio" name="q17" value="c">
+Kiváltja a tűzfal használatát</label>
+</div>
+
+<div class="question">
+<h3>18. Mire használható az UPS?</h3>
+
+<label><input type="radio" name="q18" value="a">
+Áramkimaradás esetén ideiglenes tápellátás biztosítására</label><br>
+
+<label><input type="radio" name="q18" value="b">
+Switch konfigurációk mentésére</label><br>
+
+<label><input type="radio" name="q18" value="c">
+WiFi roaming optimalizálására</label>
+</div>
+
+<div class="question">
+<h3>19. Melyik protokoll szabványos gateway redundancia megoldás?</h3>
+
+<label><input type="radio" name="q19" value="a">
+VRRP</label><br>
+
+<label><input type="radio" name="q19" value="b">
+HSRPv0</label><br>
+
+<label><input type="radio" name="q19" value="c">
+PAgP</label>
+</div>
+
+<div class="question">
+<h3>20. Miért fontos a monitoring HA környezetben?</h3>
+
+<label><input type="radio" name="q20" value="a">
+Segít gyorsan felismerni a hibákat és kieséseket</label><br>
+
+<label><input type="radio" name="q20" value="b">
+Automatikusan megszünteti a loopokat STP nélkül</label><br>
+
+<label><input type="radio" name="q20" value="c">
+Csökkenti az optikai csillapítást</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Kvíz kiértékelése</button>
+
+<div class="result" id="result"></div>
+
+</form>
+
+</div>
+
+<script>
+
+function checkQuiz(){
+
+const answers = {
+
+q1:{correct:"a",text:"A szolgáltatás folyamatos működésének biztosítása"},
+q2:{correct:"a",text:"Single Point of Failure"},
+q3:{correct:"a",text:"Broadcast stormot és MAC tábla instabilitást okozhat"},
+q4:{correct:"a",text:"A hálózati hurkok megelőzése"},
+q5:{correct:"a",text:"Gyorsabb konvergencia és helyreállás"},
+q6:{correct:"a",text:"802.1w"},
+q7:{correct:"a",text:"Több fizikai kapcsolat logikai egyesítésére"},
+q8:{correct:"a",text:"Szabványos link aggregációs protokoll"},
+q9:{correct:"a",text:"active"},
+q10:{correct:"a",text:"Nem épül fel az EtherChannel kapcsolat"},
+q11:{correct:"a",text:"Automatikus átváltás tartalék rendszerre"},
+q12:{correct:"a",text:"Redundáns virtuális gateway biztosítására"},
+q13:{correct:"a",text:"Active-active esetén több eszköz dolgozik egyszerre"},
+q14:{correct:"a",text:"Gyors forwarding állapot biztosítása végberendezésekhez"},
+q15:{correct:"a",text:"Védi az access portokat jogosulatlan switch kapcsolódástól"},
+q16:{correct:"a",text:"show etherchannel summary"},
+q17:{correct:"a",text:"Kiesés esetén biztosítható az internetelérés"},
+q18:{correct:"a",text:"Áramkimaradás esetén ideiglenes tápellátás biztosítására"},
+q19:{correct:"a",text:"VRRP"},
+q20:{correct:"a",text:"Segít gyorsan felismerni a hibákat és kieséseket"}
+
+};
+
+let score = 0;
+
+document.querySelectorAll(".feedback").forEach(el => el.remove());
+
+document.querySelectorAll(".question").forEach(q => {
+q.style.border = "none";
+});
+
+for(let q in answers){
+
+let selected = document.querySelector(`input[name="${q}"]:checked`);
+let firstInput = document.querySelector(`input[name="${q}"]`);
+
+if(!firstInput) continue;
+
+let questionDiv = firstInput.closest(".question");
+
+if(selected && selected.value === answers[q].correct){
+
+score++;
+
+questionDiv.style.border = "3px solid #22c55e";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#22c55e";
+feedback.innerHTML = "✔ Helyes válasz!";
+questionDiv.appendChild(feedback);
+
+}else{
+
+questionDiv.style.border = "3px solid #ef4444";
+
+let feedback = document.createElement("div");
+feedback.className = "feedback";
+feedback.style.color = "#ef4444";
+feedback.innerHTML = `✖ Helyes válasz: <b>${answers[q].text}</b>`;
+questionDiv.appendChild(feedback);
+
+}
+
+}
+
+const result = document.getElementById("result");
+
+result.innerHTML = `Eredmény: ${score} / 20`;
+
+if(score >= 17){
+
+result.className = "result correct";
+result.innerHTML += "<br>Kiváló! Az uplinkek redundánsak, az EtherChannel stabil, és az STP sem próbálta még elpusztítani a civilizációt.";
+
+}else if(score >= 10){
+
+result.className = "result";
+result.innerHTML += "<br>Nem rossz. A hálózat még működik, bár valahol biztos villog egy switch LED teljes egzisztenciális pánikban.";
+
+}else{
+
+result.className = "result wrong";
+result.innerHTML += "<br>A failover nem váltott át, az STP loop elszabadult, és a broadcast storm már új vallást alapított a szerverteremben.";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
